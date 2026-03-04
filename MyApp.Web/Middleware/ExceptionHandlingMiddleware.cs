@@ -20,7 +20,11 @@ public class ExceptionHandlingMiddleware
         catch (Exception ex)
         {
             _logger.LogError(ex, "An unhandled exception occurred: {Message}", ex.Message);
-            context.Response.Redirect("/Error");
+            if (!context.Response.HasStarted)
+            {
+                context.Response.Clear();
+                context.Response.Redirect("/Error");
+            }
         }
     }
 }

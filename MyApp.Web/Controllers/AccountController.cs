@@ -31,7 +31,7 @@ public class AccountController : Controller
         var result = await _signInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, false);
         if (result.Succeeded)
         {
-            return LocalRedirect(returnUrl ?? Url.Action("Index", "Home")!);
+            return LocalRedirect(returnUrl ?? Url.Action("Index", "Home") ?? "/");
         }
         ModelState.AddModelError("", "Invalid login attempt.");
         return View(model);
