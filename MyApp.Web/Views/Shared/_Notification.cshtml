@@ -1,0 +1,16 @@
+@if (TempData["Success"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            toastr.success(@Json.Serialize(TempData["Success"]!.ToString()));
+        });
+    </script>
+}
+@if (TempData["Error"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            toastr.error(@Json.Serialize(TempData["Error"]!.ToString()));
+        });
+    </script>
+}
