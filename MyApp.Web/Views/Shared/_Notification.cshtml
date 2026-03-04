@@ -1,0 +1,16 @@
+@if (TempData["Success"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            toastr.success('@Html.Raw(TempData["Success"])');
+        });
+    </script>
+}
+@if (TempData["Error"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            toastr.error('@Html.Raw(TempData["Error"])');
+        });
+    </script>
+}

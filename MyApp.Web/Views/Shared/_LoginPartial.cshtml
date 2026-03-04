@@ -1,0 +1,21 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<Microsoft.AspNetCore.Identity.IdentityUser> SignInManager
+@inject UserManager<Microsoft.AspNetCore.Identity.IdentityUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <div class="d-flex align-items-center gap-3">
+        <span class="text-muted small"><i class="fas fa-user-circle me-1"></i>@UserManager.GetUserName(User)</span>
+        <form asp-controller="Account" asp-action="Logout" method="post" class="mb-0">
+            <button type="submit" class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-sign-out-alt me-1"></i>Logout
+            </button>
+        </form>
+    </div>
+}
+else
+{
+    <a asp-controller="Account" asp-action="Login" class="btn btn-sm btn-primary">
+        <i class="fas fa-sign-in-alt me-1"></i>Login
+    </a>
+}
